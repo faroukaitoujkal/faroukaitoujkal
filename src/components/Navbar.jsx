@@ -126,7 +126,7 @@ const Navbar = () => {
                             title={language === 'fr' ? 'Switch to English' : 'Passer en Français'}
                         >
                             <Globe size={18} aria-hidden="true" />
-                            <span className="sr-only" style={{ display: 'none' }}>{language.toUpperCase()}</span>
+                            <span className="sr-only">{language.toUpperCase()}</span>
                         </button>
                         
                         <button
@@ -165,6 +165,9 @@ const Navbar = () => {
                             />
                             <motion.div
                                 className="mobile-menu"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-label="Menu de navigation"
                                 initial={{ x: '100%' }}
                                 animate={{ x: 0 }}
                                 exit={{ x: '100%' }}

@@ -16,6 +16,17 @@ export const LanguageProvider = ({ children }) => {
     useEffect(() => {
         localStorage.setItem('portfolio-language', language);
         document.documentElement.lang = language;
+        
+        document.title = language === 'fr' 
+            ? "Ait Oujkal Farouk | Développeur Logiciel & Full-Stack" 
+            : "Ait Oujkal Farouk | Software Developer & Full-Stack Developer";
+            
+        const metaDescription = document.querySelector('meta[name="description"]');
+        if (metaDescription) {
+            metaDescription.setAttribute("content", language === 'fr'
+                ? "Portfolio de Ait Oujkal Farouk, Développeur Logiciel basé à Bruxelles. Spécialisé en applications web, APIs et architecture (React, Node.js, C#, Java)."
+                : "Portfolio of Ait Oujkal Farouk, Software Developer based in Brussels. Specializing in web applications, APIs and architecture (React, Node.js, C#, Java).");
+        }
     }, [language]);
 
     const toggleLanguage = () => {

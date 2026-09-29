@@ -60,7 +60,7 @@ const Projects = () => {
 
                 {/* Projects Grid */}
                 <div className="projects-grid">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence>
                         {filteredProjects.map((project) => (
                             <motion.div
                                 key={project.id}
@@ -93,7 +93,7 @@ const Projects = () => {
                                                     height="340"
                                                 />
                                                 <div className="zoom-indicator">
-                                                    <ZoomIn size={28} />
+                                                    <ZoomIn size={28} aria-hidden="true" />
                                                 </div>
                                             </>
                                         ) : (
@@ -179,6 +179,9 @@ const Projects = () => {
                                 exit={{ scale: 0.9, opacity: 0 }}
                                 transition={{ duration: 0.2 }}
                                 className="lightbox-content"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-label="Aperçu agrandi de l'image"
                                 onClick={(e) => e.stopPropagation()}
                             >
                                 <button

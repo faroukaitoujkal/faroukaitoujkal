@@ -60,7 +60,7 @@ const Skills = () => {
 
                 {/* Skills Cards Grid */}
                 <div className="skills-grid">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence>
                         {filteredSkills.map((skill) => (
                             <motion.div
                                 key={skill.name}

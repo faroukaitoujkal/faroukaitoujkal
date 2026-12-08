@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ExternalLink, Code2, CheckSquare, Sparkles, Radio, Monitor, ZoomIn, X } from 'lucide-react';
+import { Github, ExternalLink, Code2, CheckSquare, Sparkles, BrainCircuit, Radio, Monitor, ZoomIn, X } from 'lucide-react';
 import SectionContainer from './SectionContainer';
 import './Projects.css';
 
@@ -20,6 +20,7 @@ const Projects = () => {
 
     const filterButtons = [
         { id: 'all', label: t.projects.filterAll, icon: Sparkles },
+        { id: 'web-ai', label: t.projects.filterWebAi, icon: BrainCircuit },
         { id: 'realtime', label: t.projects.filterRealtime, icon: Radio },
         { id: 'desktop', label: t.projects.filterDesktop, icon: Monitor },
     ];
@@ -72,7 +73,7 @@ const Projects = () => {
                             >
                                 <div className="project-card">
                                     {/* Card Header & Image */}
-                                    <div 
+                                    <div
                                         className="project-image-container"
                                         onClick={() => project.image && setSelectedImage(project.image)}
                                         role={project.image ? "button" : "presentation"}

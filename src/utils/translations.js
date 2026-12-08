@@ -158,12 +158,30 @@ export const translations = {
             title: "Featured Projects",
             subtitle: "Production-ready systems, full-stack applications, and real-time implementations.",
             filterAll: "All",
+            filterWebAi: "Web & AI / SaaS",
             filterRealtime: "Real-Time / Web",
             filterDesktop: "Desktop Software",
             viewCode: "Source Code",
             viewDetails: "Architecture Details",
             liveDemo: "Live Demo",
             items: [
+                {
+                    id: 'deltaMatch',
+                    title: "DeltaMatch - AI Recruitment SaaS",
+                    category: "web-ai",
+                    badge: "Web & AI / SaaS",
+                    desc: "B2B intelligent recruitment SaaS platform automating CV analysis, candidate match scoring, and hiring pipeline workflows with generative AI.",
+                    features: [
+                        "Multi-format CV analysis (PDF/DOCX), match scoring (0-100), and candidate ranking powered by Gemini AI with function calling, structured prompt engineering, and prompt-injection protection.",
+                        "Integrations with 8 ATS platforms (Greenhouse, Lever, Teamtailor…), automated IMAP inbox scanning, and AI-generated interview questions and PDF hiring reports.",
+                        "Full-stack Next.js & TypeScript architecture backed by Prisma, PostgreSQL/Supabase, secure NextAuth authentication, and GDPR-compliant encrypted storage.",
+                        "Interactive Kanban pipeline, real-time analytics, Stripe SaaS subscriptions, automated Vitest testing, and continuous deployment on Vercel."
+                    ],
+                    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth", "Gemini AI", "Stripe"],
+                    image: "/assets/images/deltamatch_preview.png",
+                    github: "https://github.com/Aiman1080/CVMatchAI",
+                    demo: "https://mydeltamatch.com/"
+                },
                 {
                     id: 'basketBall',
                     title: "NBA LiveScore - Update & Simulation",
@@ -194,7 +212,7 @@ export const translations = {
                         "Optimized search and filtering algorithms for availability."
                     ],
                     tech: ["Java", "JavaFX", "MVC", "SQL"],
-                    image: "/assets/images/helbhotel-preview.jpg",
+                    image: "/assets/images/helbhotel_preview.jpg",
                     github: "https://github.com/faroukaitoujkal/HELBHotel",
                     demo: null
                 },
@@ -451,12 +469,30 @@ export const translations = {
             title: "Projets Réalisés",
             subtitle: "Applications complètes, architectures temps réel et systèmes logiciels.",
             filterAll: "Tous",
+            filterWebAi: "Web & IA / SaaS",
             filterRealtime: "Temps Réel / Web",
             filterDesktop: "Logiciel Desktop",
             viewCode: "Code GitHub",
             viewDetails: "Détails Techniques",
             liveDemo: "Démo en ligne",
             items: [
+                {
+                    id: 'deltaMatch',
+                    title: "DeltaMatch - SaaS de Recrutement IA",
+                    category: "web-ai",
+                    badge: "Web & IA / SaaS",
+                    desc: "Plateforme SaaS B2B de recrutement intelligent automatisant l'analyse de CV, le scoring de compatibilité et le suivi de pipeline grâce à l'IA générative.",
+                    features: [
+                        "Analyse, scoring (0-100) et classement de CV multi-formats (PDF/DOCX) propulsés par Gemini AI via function calling, prompt engineering structuré et protection anti prompt-injection.",
+                        "Intégrations avec 8 ATS (Greenhouse, Lever, Teamtailor…), scan automatisé de boîtes mail IMAP et génération IA de questions d'entretien et rapports d'embauche PDF.",
+                        "Architecture full-stack Next.js & TypeScript avec Prisma, PostgreSQL/Supabase, authentification NextAuth sécurisée et stockage conforme RGPD chiffré.",
+                        "Pipeline Kanban interactif, analytics temps réel, abonnements SaaS via Stripe, tests automatisés avec Vitest et déploiement continu sur Vercel."
+                    ],
+                    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth", "Gemini AI", "Stripe"],
+                    image: "/assets/images/deltamatch_preview.png",
+                    github: "https://github.com/Aiman1080/CVMatchAI",
+                    demo: "https://mydeltamatch.com/"
+                },
                 {
                     id: 'basketBall',
                     title: "NBA LiveScore - Suivi & Simulation",
@@ -487,7 +523,7 @@ export const translations = {
                         "Code clair, maintenable et découplé facilitant les extensions futures."
                     ],
                     tech: ["Java", "JavaFX", "MVC", "SQL"],
-                    image: "/assets/images/helbhotel-preview.jpg",
+                    image: "/assets/images/helbhotel_preview.jpg",
                     github: "https://github.com/faroukaitoujkal/HELBHotel",
                     demo: null
                 },

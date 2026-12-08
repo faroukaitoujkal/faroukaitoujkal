@@ -11,7 +11,7 @@ export const profile = {
     phoneHref: 'tel:+32488967419',
     cvPath: '/assets/documents/CV_Ait-Oujkal_Farouk.pdf',
     cvFileName: 'CV_Ait-Oujkal_Farouk.pdf',
-    avatarPath: '/assets/images/avatar.jpeg',
+    avatarPath: '/assets/images/avatar.webp',
     socials: [
         {
             id: 'linkedin',

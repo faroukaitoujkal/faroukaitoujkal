@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Github,
@@ -10,6 +10,7 @@ import {
     Radio,
     Monitor,
     ZoomIn,
+    Info,
     X,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -23,20 +24,48 @@ const Projects = () => {
     const { t, language } = useLanguage();
     const [activeFilter, setActiveFilter] = useState('all');
     const [selectedProject, setSelectedProject] = useState(null);
+    const modalCloseRef = useRef(null);
+    const lastFocusedRef = useRef(null);
 
     const projectItems = useMemo(() => getProjects(language), [language]);
 
+    const openProjectModal = (project) => {
+        lastFocusedRef.current = document.activeElement;
+        setSelectedProject(project);
+    };
+
+    const closeProjectModal = () => {
+        setSelectedProject(null);
+        window.requestAnimationFrame(() => {
+            if (lastFocusedRef.current && typeof lastFocusedRef.current.focus === 'function') {
+                lastFocusedRef.current.focus();
+            }
+        });
+    };
+
     useEffect(() => {
         if (!selectedProject) {
+            document.body.style.overflow = '';
             return undefined;
         }
+
+        document.body.style.overflow = 'hidden';
+        const focusTimer = window.setTimeout(() => {
+            modalCloseRef.current?.focus();
+        }, 40);
+
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') {
-                setSelectedProject(null);
+                closeProjectModal();
             }
         };
+
         window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = '';
+            window.clearTimeout(focusTimer);
+            window.removeEventListener('keydown', handleKeyDown);
+        };
     }, [selectedProject]);
 
     const filterButtons = [
@@ -70,45 +99,159 @@ const Projects = () => {
                             <motion.article
                                 key={project.id}
                                 layout
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ opacity: 0, y: 18 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, scale: 0.98 }}
-                                transition={{ duration: 0.3 }}
-                                className="project-grid-item"
+                                transition={{ duration: 0.25 }}
+                                className="project-card"
                             >
-                                <div className="project-card">
-                                    {project.image ? (
-                                        <button
-                                            type="button"
-                                            className="project-image-container"
-                                            onClick={() => setSelectedProject(project)}
-                                            aria-label={`${t.a11y.enlargeImage} ${project.title}`}
-                                        >
-                                            <img
-                                                src={project.image}
-                                                alt={`${t.a11y.projectPreviewAlt} ${project.title}`}
-                                                className="project-img"
-                                                loading="lazy"
-                                                width={project.imageWidth}
-                                                height={project.imageHeight}
-                                            />
-                                            <span className="zoom-indicator" aria-hidden="true">
-                                                <ZoomIn size={24} />
+                                {project.image ? (
+                                    <button
+                                        type="button"
+                                        className="project-image-container"
+                                        onClick={() => openProjectModal(project)}
+                                        aria-label={`${t.a11y.enlargeImage} ${project.title}`}
+                                    >
+                                        <img
+                                            src={project.image}
+                                            alt={`${t.a11y.projectPreviewAlt} ${project.title}`}
+                                            className="project-img"
+                                            loading="lazy"
+                                            width={project.imageWidth}
+                                            height={project.imageHeight}
+                                        />
+                                        <span className="zoom-indicator" aria-hidden="true">
+                                            <ZoomIn size={20} />
+                                        </span>
+                                    </button>
+                                ) : (
+                                    <div className="project-image-container project-fallback-icon">
+                                        <Code2 size={44} aria-hidden="true" />
+                                    </div>
+                                )}
+
+                                <div className="project-details">
+                                    <span className="project-category-pill">{project.badge}</span>
+                                    <h3 className="project-title">{project.title}</h3>
+                                    <p className="project-desc">{project.desc}</p>
+
+                                    <div className="project-tech-tags">
+                                        {project.tech.map((tech) => (
+                                            <span key={tech} className="tech-tag">
+                                                {tech}
                                             </span>
-                                        </button>
-                                    ) : (
-                                        <div className="project-image-container project-fallback-icon">
-                                            <Code2 size={44} aria-hidden="true" />
+                                        ))}
+                                    </div>
+
+                                    <div className="project-actions">
+                                        {project.demo && (
+                                            <a
+                                                href={project.demo}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="btn btn-primary project-action-btn"
+                                                aria-label={`${t.projects.liveDemo} — ${project.title}`}
+                                            >
+                                                <ExternalLink size={16} aria-hidden="true" />
+                                                <span>{t.projects.liveDemo}</span>
+                                            </a>
+                                        )}
+                                        {project.github && (
+                                            <a
+                                                href={project.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className={`btn ${project.demo ? 'btn-outline' : 'btn-primary'} project-action-btn`}
+                                                aria-label={`${t.projects.viewCode} — ${project.title}`}
+                                            >
+                                                <Github size={16} aria-hidden="true" />
+                                                <span>{t.projects.viewCode}</span>
+                                            </a>
+                                        )}
+                                        {project.features && project.features.length > 0 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => openProjectModal(project)}
+                                                className="btn btn-outline project-action-btn"
+                                            >
+                                                <Info size={16} aria-hidden="true" />
+                                                <span>{t.projects.viewDetails}</span>
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            </motion.article>
+                        ))}
+                    </AnimatePresence>
+                </div>
+
+                {/* Project Preview & Architecture Details Modal */}
+                <AnimatePresence>
+                    {selectedProject && (
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="project-modal-overlay"
+                            onClick={closeProjectModal}
+                        >
+                            <motion.div
+                                initial={{ scale: 0.96, opacity: 0, y: 12 }}
+                                animate={{ scale: 1, opacity: 1, y: 0 }}
+                                exit={{ scale: 0.96, opacity: 0, y: 12 }}
+                                transition={{ duration: 0.2 }}
+                                className="project-modal"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="project-modal-title"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <div className="project-modal-header">
+                                    <div>
+                                        <span className="project-category-pill">
+                                            {selectedProject.badge}
+                                        </span>
+                                        <h3
+                                            id="project-modal-title"
+                                            className="project-modal-title"
+                                        >
+                                            {selectedProject.title}
+                                        </h3>
+                                    </div>
+                                    <button
+                                        ref={modalCloseRef}
+                                        type="button"
+                                        className="project-modal-close"
+                                        onClick={closeProjectModal}
+                                        aria-label={t.a11y.closeModal}
+                                    >
+                                        <X size={22} aria-hidden="true" />
+                                    </button>
+                                </div>
+
+                                <div className="project-modal-body">
+                                    {selectedProject.image && (
+                                        <div className="project-modal-image-wrap">
+                                            <img
+                                                src={selectedProject.image}
+                                                alt={`${t.a11y.enlargedImageAlt} — ${selectedProject.title}`}
+                                                className="project-modal-img"
+                                                width={selectedProject.imageWidth}
+                                                height={selectedProject.imageHeight}
+                                            />
                                         </div>
                                     )}
 
-                                    <div className="project-details">
-                                        <h3 className="project-title">{project.title}</h3>
-                                        <p className="project-desc">{project.desc}</p>
+                                    <p className="project-modal-desc">{selectedProject.desc}</p>
 
-                                        {project.features && (
+                                    {selectedProject.features && (
+                                        <div className="project-modal-features">
+                                            <h4 className="project-modal-subtitle">
+                                                {t.projects.modalHighlightsTitle}
+                                            </h4>
                                             <ul className="project-features-list">
-                                                {project.features.map((feat, fIdx) => (
+                                                {selectedProject.features.map((feat, fIdx) => (
                                                     <li key={fIdx} className="feature-item">
                                                         <CheckSquare
                                                             size={16}
@@ -119,86 +262,44 @@ const Projects = () => {
                                                     </li>
                                                 ))}
                                             </ul>
-                                        )}
-
-                                        <div className="project-tech-tags">
-                                            {project.tech.map((tech) => (
-                                                <span key={tech} className="tech-tag">
-                                                    {tech}
-                                                </span>
-                                            ))}
                                         </div>
+                                    )}
 
-                                        <div className="project-actions">
-                                            {project.github && (
-                                                <a
-                                                    href={project.github}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="btn btn-outline project-action-btn"
-                                                    aria-label={`${t.projects.viewCode} — ${project.title}`}
-                                                >
-                                                    <Github size={16} aria-hidden="true" />
-                                                    <span>{t.projects.viewCode}</span>
-                                                </a>
-                                            )}
-                                            {project.demo && (
-                                                <a
-                                                    href={project.demo}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="btn btn-primary project-action-btn"
-                                                    aria-label={`${t.projects.liveDemo} — ${project.title}`}
-                                                >
-                                                    <ExternalLink size={16} aria-hidden="true" />
-                                                    <span>{t.projects.liveDemo}</span>
-                                                </a>
-                                            )}
-                                        </div>
+                                    <div className="project-modal-tech">
+                                        {selectedProject.tech.map((tech) => (
+                                            <span key={tech} className="tech-tag">
+                                                {tech}
+                                            </span>
+                                        ))}
                                     </div>
                                 </div>
-                            </motion.article>
-                        ))}
-                    </AnimatePresence>
-                </div>
 
-                {/* Lightbox Modal */}
-                <AnimatePresence>
-                    {selectedProject && (
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="lightbox-overlay"
-                            onClick={() => setSelectedProject(null)}
-                        >
-                            <motion.div
-                                initial={{ scale: 0.94, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.94, opacity: 0 }}
-                                transition={{ duration: 0.2 }}
-                                className="lightbox-content"
-                                role="dialog"
-                                aria-modal="true"
-                                aria-label={t.a11y.enlargedPreviewLabel}
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                <button
-                                    type="button"
-                                    className="lightbox-close"
-                                    onClick={() => setSelectedProject(null)}
-                                    aria-label={t.a11y.closeModal}
-                                >
-                                    <X size={24} aria-hidden="true" />
-                                </button>
-                                <img
-                                    src={selectedProject.image}
-                                    alt={`${t.a11y.enlargedImageAlt} — ${selectedProject.title}`}
-                                    className="lightbox-img"
-                                    width={selectedProject.imageWidth}
-                                    height={selectedProject.imageHeight}
-                                />
+                                {(selectedProject.demo || selectedProject.github) && (
+                                    <div className="project-modal-footer">
+                                        {selectedProject.demo && (
+                                            <a
+                                                href={selectedProject.demo}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="btn btn-primary"
+                                            >
+                                                <ExternalLink size={16} aria-hidden="true" />
+                                                <span>{t.projects.liveDemo}</span>
+                                            </a>
+                                        )}
+                                        {selectedProject.github && (
+                                            <a
+                                                href={selectedProject.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="btn btn-outline"
+                                            >
+                                                <Github size={16} aria-hidden="true" />
+                                                <span>{t.projects.viewCode}</span>
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
                             </motion.div>
                         </motion.div>
                     )}

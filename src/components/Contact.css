@@ -1,12 +1,13 @@
 .contact-section {
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
 }
 
 .contact-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 4rem;
-  margin-top: 2rem;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3.5rem;
+  margin-top: 1.5rem;
 }
 
 /* Info Column */
@@ -16,24 +17,24 @@
 }
 
 .contact-message-text {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 600;
   color: var(--text-main);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   line-height: 1.4;
 }
 
 .contact-info-desc {
   font-size: 1rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 3rem;
+  line-height: 1.65;
+  margin-bottom: 2.25rem;
 }
 
 .contact-details-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .contact-detail-item {
@@ -48,7 +49,7 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-main);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   color: var(--accent-primary);
@@ -59,10 +60,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
 }
 
 .contact-detail-label {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -71,9 +73,12 @@
 
 .contact-detail-value,
 .contact-detail-link {
-  font-size: 1.05rem;
+  font-size: 1.025rem;
   color: var(--text-main);
   font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .contact-detail-link:hover {
@@ -81,17 +86,20 @@
 }
 
 .contact-email-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   background: transparent;
   border: none;
   padding: 0;
   cursor: pointer;
   color: var(--text-main);
   font-family: inherit;
-  font-size: 1.05rem;
+  font-size: 1.025rem;
   font-weight: 500;
+  word-break: break-word;
+  text-align: left;
   transition: color var(--transition-fast);
 }
 
@@ -104,9 +112,9 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  background-color: var(--accent-success);
+  background-color: var(--accent-btn-bg);
   color: #ffffff;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.35rem;
   border-radius: var(--radius-md);
   font-weight: 500;
   box-shadow: var(--shadow-lg);
@@ -115,8 +123,8 @@
 
 /* Form Column */
 .contact-form-col {
-  background-color: var(--bg-secondary);
-  padding: 2.5rem;
+  background-color: var(--bg-main);
+  padding: 2.25rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-md);
@@ -125,26 +133,26 @@
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  position: relative;
+  gap: 0.45rem;
 }
 
 .form-label {
-  font-size: 0.9rem;
+  font-size: 0.925rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-main);
 }
 
 .form-input {
   width: 100%;
-  padding: 0.875rem 1rem;
-  background-color: var(--bg-main);
+  min-height: 44px;
+  padding: 0.8rem 1rem;
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   color: var(--text-main);
@@ -159,10 +167,11 @@
   color: var(--text-muted);
 }
 
-.form-input:focus {
-  outline: none;
+.form-input:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(var(--accent-primary-rgb), 0.15);
+  box-shadow: 0 0 0 3px rgba(var(--accent-primary-rgb), 0.16);
 }
 
 .form-input.error {
@@ -170,37 +179,30 @@
 }
 
 .form-textarea {
-  min-height: 150px;
+  min-height: 140px;
   max-height: 300px;
   resize: vertical;
 }
 
 .form-error-msg {
-  position: absolute;
-  bottom: -1.25rem;
-  left: 0;
-  font-size: 0.75rem;
-  color: var(--accent-danger);
+  font-size: 0.825rem;
+  color: var(--accent-danger-text);
+  font-weight: 500;
 }
 
 .form-char-count {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   text-align: right;
-  margin-top: 0.25rem;
 }
 
 .submit-btn {
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   width: 100%;
-  padding: 1rem;
-  font-size: 1.05rem;
+  min-height: 48px;
+  padding: 0.9rem 1.25rem;
+  font-size: 1rem;
   justify-content: center;
-}
-
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
 }
 
 /* Status Messages */
@@ -210,33 +212,33 @@
   gap: 0.75rem;
   padding: 1rem;
   border-radius: var(--radius-md);
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   font-weight: 500;
   font-size: 0.95rem;
 }
 
 .form-status-msg.success {
-  background-color: rgba(16, 185, 129, 0.1);
-  color: var(--accent-success);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--accent-success-text);
+  border: 1px solid rgba(16, 185, 129, 0.28);
 }
 
 .form-status-msg.error {
-  background-color: rgba(239, 68, 68, 0.1);
-  color: var(--accent-danger);
-  border: 1px solid rgba(239, 68, 68, 0.2);
+  background-color: rgba(239, 68, 68, 0.12);
+  color: var(--accent-danger-text);
+  border: 1px solid rgba(239, 68, 68, 0.28);
 }
 
 @media (max-width: 968px) {
   .contact-wrapper {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
 }
 
 @media (max-width: 640px) {
   .contact-form-col {
-    padding: 1.5rem;
+    padding: 1.4rem;
   }
 
   .copy-toast {

@@ -7,7 +7,7 @@ import { useTheme } from '../context/ThemeContext';
 import { profile } from '../data/profile';
 import './Navbar.css';
 
-const Navbar = ({ sections = ['home', 'experience', 'skills', 'projects', 'contact'] }) => {
+const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
     const { t, language, toggleLanguage } = useLanguage();
     const { isDark, toggleTheme } = useTheme();
     const [isScrolled, setIsScrolled] = useState(false);

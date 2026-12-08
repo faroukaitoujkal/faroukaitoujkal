@@ -69,10 +69,15 @@
   font-weight: 600;
 }
 
-.contact-detail-value {
+.contact-detail-value,
+.contact-detail-link {
   font-size: 1.05rem;
   color: var(--text-main);
   font-weight: 500;
+}
+
+.contact-detail-link:hover {
+  color: var(--accent-primary);
 }
 
 .contact-email-btn {
@@ -145,7 +150,9 @@
   color: var(--text-main);
   font-family: inherit;
   font-size: 1rem;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .form-input::placeholder {
@@ -231,7 +238,7 @@
   .contact-form-col {
     padding: 1.5rem;
   }
-  
+
   .copy-toast {
     bottom: 1rem;
     right: 1rem;

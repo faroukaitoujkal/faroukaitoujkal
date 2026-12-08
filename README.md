@@ -1,100 +1,99 @@
-# Ait Oujkal Farouk - Portfolio
+# Ait Oujkal Farouk — Portfolio
 
-Welcome to my professional developer portfolio repository. This project is a complete, modern web application built to showcase my skills, projects, and professional background as a Software Developer.
+Portfolio personnel de **Ait Oujkal Farouk**, développeur logiciel (.NET/C#, Full-Stack) et formateur IT à Bruxelles, à la recherche d'un poste de Développeur ou de Business Analyst IT (secteur public & privé).
 
-## 🌟 Overview
+🔗 **Site en production :** [https://farouk-aitoujkal.vercel.app/](https://farouk-aitoujkal.vercel.app/)
 
-This portfolio is designed with a focus on clean code architecture, smooth user experience, and modern web standards. It features full internationalization (English & French), dynamic theming (Dark & Light modes), and a fully responsive layout.
+## Stack technique
 
-### 🔗 Live Demo
-[farouk-aitoujkal.vercel.app](https://farouk-aitoujkal.vercel.app/)
+- **Framework :** React 18
+- **Build & Dev Server :** Vite 5
+- **Routing :** React Router v7 (`BrowserRouter`)
+- **Animations :** Framer Motion (avec support `prefers-reduced-motion`)
+- **Styling :** CSS modulaire avec design tokens (variables CSS), thèmes clair/sombre
+- **Icônes :** Lucide React
+- **Formulaire de contact :** EmailJS (`@emailjs/browser`)
+- **Analytics :** Vercel Analytics
+- **Qualité :** ESLint + Prettier
 
-## 🛠️ Built With
+## Structure du projet
 
-- **Framework:** React 18
-- **Build Tool:** Vite
-- **Routing:** React Router v7
-- **Animations:** Framer Motion
-- **Styling:** Vanilla CSS (CSS Variables, Flexbox/Grid)
-- **Icons:** Lucide React
-- **Form Handling:** EmailJS
-- **Analytics:** Vercel Analytics
+```text
+├── public/
+│   ├── assets/
+│   │   ├── documents/      # CV PDF
+│   │   └── images/         # Visuels optimisés (WebP / OG)
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── site.webmanifest
+├── src/
+│   ├── components/         # Composants UI réutilisables et sections
+│   ├── context/            # Contextes React (Langue FR/EN, Thème clair/sombre)
+│   ├── data/               # Données structurées (profil, projets, compétences, parcours)
+│   ├── locales/            # Dictionnaires d'internationalisation (fr.js, en.js)
+│   ├── pages/              # Pages secondaires (Mentions légales, Confidentialité, 404)
+│   ├── utils/              # Variantes d'animation
+│   ├── App.jsx             # Routage et mise en page principale
+│   ├── index.css           # Design tokens et styles globaux
+│   └── main.jsx            # Point d'entrée React
+├── index.html
+├── vercel.json             # Réécriture SPA et en-têtes de sécurité HTTP
+└── vite.config.js
+```
 
-## ✨ Key Features
+## Installation et lancement local
 
-- **Component-Driven Architecture:** Clean, reusable React components following modular design patterns.
-- **Custom Context Providers:** Lightweight state management for Theme and Language preferences without heavy dependencies.
-- **Internationalization (i18n):** Complete translation support seamlessly integrated across all components.
-- **Dynamic Theming:** Built-in Light and Dark modes using CSS variables and Context API.
-- **Smooth Animations:** Integrated with Framer Motion for elegant scroll effects, page transitions, and interactive elements.
-- **Fully Responsive:** Mobile-first approach ensuring a flawless experience on smartphones, tablets, and desktops.
-- **Contact Integration:** Functional contact form powered by EmailJS.
+### Prérequis
 
-## 🚀 Getting Started
+- Node.js >= 18
+- npm
 
-To get a local copy up and running, follow these simple steps.
+### Étapes
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v16.x or higher)
-- npm (comes with Node.js)
-
-### Installation
-
-1. Clone the repository:
+1. Cloner le dépôt :
    ```bash
    git clone https://github.com/faroukaitoujkal/my-portfolio.git
-   ```
-2. Navigate to the project directory:
-   ```bash
    cd my-portfolio
    ```
-3. Install dependencies:
+2. Installer les dépendances :
    ```bash
    npm install
    ```
-4. Set up environment variables:
-   - Copy the `.env.example` file and rename it to `.env`.
-   - Fill in your EmailJS credentials:
-     ```env
-     VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id_here
-     VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id_here
-     VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key_here
-     ```
+3. Configurer les variables d'environnement :
+   Copier `.env.example` vers `.env` et renseigner vos identifiants EmailJS :
+   ```env
+   VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id_here
+   VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id_here
+   VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key_here
+   ```
+4. Lancer le serveur de développement :
+   ```bash
+   npm run dev
+   ```
+   Application accessible sur `http://localhost:5173`.
 
-### Running Locally
+## Commandes utiles
 
-Start the Vite development server:
-```bash
-npm run dev
-```
-The application will be available at `http://localhost:5173`.
+- `npm run dev` — Démarre le serveur de développement Vite
+- `npm run lint` — Vérifie la qualité JavaScript/React avec ESLint (`--max-warnings 0`)
+- `npm run format` — Formate le code avec Prettier
+- `npm run format:check` — Vérifie le formatage Prettier
+- `npm run build` — Génère le build de production dans `dist/`
+- `npm run preview` — Prévisualise le build de production localement
 
-### Building for Production
+## Déploiement sur Vercel
 
-Create an optimized production build:
-```bash
-npm run build
-```
-The compiled assets will be output to the `dist` folder, ready for deployment.
+- **Framework Preset :** Vite
+- **Build Command :** `npm run build`
+- **Output Directory :** `dist`
+- **Variables d'environnement à configurer dans Vercel :**
+  - `VITE_EMAILJS_SERVICE_ID`
+  - `VITE_EMAILJS_TEMPLATE_ID`
+  - `VITE_EMAILJS_PUBLIC_KEY`
+- Les redirections SPA et les en-têtes de sécurité (`CSP`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) sont configurés dans `vercel.json`.
 
-## 📂 Project Structure
+## Contact
 
-```text
-src/
-├── components/     # Reusable UI components (Hero, Projects, Navbar, etc.)
-├── context/        # React Context providers (Language, Theme)
-├── pages/          # Full page views (Legal, Privacy)
-├── utils/          # Helper functions and static data (Translations, Animations)
-├── App.jsx         # Main application routing and layout
-└── index.css       # Global styles and CSS variables
-public/
-└── assets/         # Static files (images, documents)
-```
-
-## 📬 Contact
-
-**Ait Oujkal Farouk** - Software Developer  
-Email: [faroukaitoujkal@gmail.com](mailto:faroukaitoujkal@gmail.com)  
-LinkedIn: [linkedin.com/in/farouk-aitoujkal](https://www.linkedin.com/in/farouk-aitoujkal/)  
-GitHub: [github.com/faroukaitoujkal](https://github.com/faroukaitoujkal)
+- **Email :** [faroukaitoujkal@gmail.com](mailto:faroukaitoujkal@gmail.com)
+- **LinkedIn :** [linkedin.com/in/farouk-aitoujkal](https://www.linkedin.com/in/farouk-aitoujkal/)
+- **GitHub :** [github.com/faroukaitoujkal](https://github.com/faroukaitoujkal)

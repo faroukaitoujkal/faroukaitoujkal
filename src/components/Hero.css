@@ -42,8 +42,15 @@
 }
 
 @keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.2); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
 }
 
 .greeting {
@@ -160,16 +167,16 @@
     text-align: center;
     gap: 3rem;
   }
-  
+
   .hero-content {
     align-items: center;
   }
-  
+
   .description {
     margin-left: auto;
     margin-right: auto;
   }
-  
+
   .avatar-frame {
     max-width: 280px;
   }
@@ -180,7 +187,7 @@
     flex-direction: column;
     width: 100%;
   }
-  
+
   .hero-btn {
     width: 100%;
   }

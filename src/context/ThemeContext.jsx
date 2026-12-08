@@ -8,11 +8,14 @@ export const ThemeProvider = ({ children }) => {
         if (savedTheme === 'light' || savedTheme === 'dark') {
             return savedTheme;
         }
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
     });
 
     useEffect(() => {
-        document.body.className = theme;
+        document.body.classList.remove('light', 'dark');
+        document.body.classList.add(theme);
         localStorage.setItem('portfolio-theme', theme);
     }, [theme]);
 
@@ -21,11 +24,10 @@ export const ThemeProvider = ({ children }) => {
     };
 
     return (
-        <ThemeContext.Provider value={{ theme, toggleTheme }}>
+        <ThemeContext.Provider value={{ theme, isDark: theme === 'dark', toggleTheme }}>
             {children}
         </ThemeContext.Provider>
     );
 };
 
 export const useTheme = () => useContext(ThemeContext);
-

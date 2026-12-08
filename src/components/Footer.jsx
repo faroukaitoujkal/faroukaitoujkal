@@ -1,7 +1,8 @@
 import React from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { Github, Linkedin, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
+import { profile } from '../data/profile';
+import SocialLinks from './SocialLinks';
 import './Footer.css';
 
 const Footer = () => {
@@ -11,7 +12,7 @@ const Footer = () => {
     const scrollToTop = () => {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: 'smooth',
         });
     };
 
@@ -20,50 +21,35 @@ const Footer = () => {
             <div className="container">
                 <div className="footer-content">
                     <div className="footer-logo">
-                        farouk<span className="logo-accent">.dev</span>
+                        {profile.brand.prefix}
+                        <span className="logo-accent">{profile.brand.suffix}</span>
                     </div>
-                    
-                    <p className="footer-tagline">
-                        {t.footer.tagline}
-                    </p>
 
-                    <div className="footer-links">
-                        <Link to="/mentions-legales" onClick={scrollToTop} className="footer-link">{t.footer.legal}</Link>
-                        <Link to="/politique-confidentialite" onClick={scrollToTop} className="footer-link">{t.footer.privacy}</Link>
-                    </div>
+                    <p className="footer-tagline">{t.footer.tagline}</p>
+
+                    <nav className="footer-links" aria-label="Legal navigation">
+                        <Link to="/mentions-legales" onClick={scrollToTop} className="footer-link">
+                            {t.footer.legal}
+                        </Link>
+                        <Link
+                            to="/politique-confidentialite"
+                            onClick={scrollToTop}
+                            className="footer-link"
+                        >
+                            {t.footer.privacy}
+                        </Link>
+                    </nav>
 
                     <div className="footer-bottom">
                         <div className="copyright">
                             &copy; {currentYear} {t.footer.copyright}. {t.footer.rights}
                         </div>
-                        
-                        <div className="footer-socials">
-                            <a
-                                href="https://github.com/faroukaitoujkal"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="footer-social-link"
-                                aria-label="GitHub"
-                            >
-                                <Github size={20} aria-hidden="true" />
-                            </a>
-                            <a
-                                href="https://www.linkedin.com/in/farouk-aitoujkal/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="footer-social-link"
-                                aria-label="LinkedIn"
-                            >
-                                <Linkedin size={20} aria-hidden="true" />
-                            </a>
-                            <a
-                                href="mailto:faroukaitoujkal@gmail.com"
-                                className="footer-social-link"
-                                aria-label="Email"
-                            >
-                                <Mail size={20} aria-hidden="true" />
-                            </a>
-                        </div>
+
+                        <SocialLinks
+                            className="footer-socials"
+                            linkClassName="footer-social-link"
+                            iconSize={20}
+                        />
                     </div>
                 </div>
             </div>

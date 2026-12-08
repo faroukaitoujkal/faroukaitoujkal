@@ -8,13 +8,14 @@ const PolitiqueConfidentialite = () => {
 
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, []);
+        document.title = t.seo.privacyTitle;
+    }, [t.seo.privacyTitle]);
 
     return (
         <div className="legal-page">
             <Navbar />
-            <main className="container" style={{ paddingTop: '120px', paddingBottom: '60px' }}>
-                <div className="legal-content-card glass-card">
+            <main id="main-content" tabIndex={-1} className="container legal-main">
+                <div className="legal-content-card">
                     <div className="legal-content">
                         <h1>{t.privacyPage.title}</h1>
                         {t.privacyPage.sections.map((section, index) => (

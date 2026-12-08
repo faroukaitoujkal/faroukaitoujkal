@@ -1,43 +1,31 @@
 import React, { useEffect } from 'react';
-import { useLanguage } from '../context/LanguageContext';
 import { Link } from 'react-router-dom';
 import { Home } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 const NotFound = () => {
-    const { t, language } = useLanguage();
+    const { t } = useLanguage();
 
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, []);
-
-    const content = {
-        en: {
-            title: "404 - Page Not Found",
-            message: "The page you are looking for doesn't exist or has been moved.",
-            back: "Back to Home"
-        },
-        fr: {
-            title: "404 - Page Introuvable",
-            message: "La page que vous recherchez n'existe pas ou a été déplacée.",
-            back: "Retour à l'accueil"
-        }
-    };
-
-    const text = content[language] || content.en;
+        document.title = t.seo.notFoundTitle;
+    }, [t.seo.notFoundTitle]);
 
     return (
         <div className="app-container">
             <Navbar />
-            <main id="main-content" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '80px', paddingBottom: '40px' }}>
-                <div className="container" style={{ textAlign: 'center' }}>
-                    <h1 style={{ fontSize: '4rem', marginBottom: '1rem', color: 'var(--accent-primary)' }}>404</h1>
-                    <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>{text.title}</h2>
-                    <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>{text.message}</p>
+            <main id="main-content" tabIndex={-1} className="not-found-main">
+                <div className="container not-found-container">
+                    <p className="not-found-code" aria-hidden="true">
+                        404
+                    </p>
+                    <h1 className="not-found-title">404 — {t.notFound.title}</h1>
+                    <p className="not-found-message">{t.notFound.message}</p>
                     <Link to="/" className="btn btn-primary">
                         <Home size={18} aria-hidden="true" />
-                        <span>{text.back}</span>
+                        <span>{t.notFound.back}</span>
                     </Link>
                 </div>
             </main>

@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Code2, Server, Database, Wrench, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { getSkills } from '../data/skills';
 import SectionContainer from './SectionContainer';
+import SectionHeader from './SectionHeader';
+import FilterBar from './FilterBar';
 import './Skills.css';
 
 const Skills = () => {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [activeFilter, setActiveFilter] = useState('all');
+
+    const skillsList = useMemo(() => getSkills(language), [language]);
 
     const categories = [
         { id: 'all', label: t.skills.categories.all, icon: Sparkles },
@@ -17,65 +22,42 @@ const Skills = () => {
         { id: 'tools', label: t.skills.categories.tools, icon: Wrench },
     ];
 
-    const filteredSkills = activeFilter === 'all'
-        ? t.skills.list
-        : t.skills.list.filter(skill => skill.category === activeFilter);
+    const filteredSkills =
+        activeFilter === 'all'
+            ? skillsList
+            : skillsList.filter((skill) => skill.category === activeFilter);
 
     return (
         <SectionContainer id="skills" className="skills-section">
             <div className="container">
-                <div className="section-header">
-                    <h2 className="section-title">{t.skills.title}</h2>
-                    <p className="section-subtitle">{t.skills.subtitle}</p>
-                </div>
+                <SectionHeader title={t.skills.title} subtitle={t.skills.subtitle} />
 
-                {/* Category Filters */}
-                <div className="skills-filter-wrapper">
-                    <div className="skills-filter-bar" role="group" aria-label="Filtres des compétences">
-                        {categories.map(cat => {
-                            const Icon = cat.icon;
-                            const isActive = activeFilter === cat.id;
-                            return (
-                                <button
-                                    key={cat.id}
-                                    type="button"
-                                    aria-pressed={isActive}
-                                    className={`skill-filter-btn ${isActive ? 'active' : ''}`}
-                                    onClick={() => setActiveFilter(cat.id)}
-                                >
-                                    <Icon size={14} aria-hidden="true" />
-                                    <span>{cat.label}</span>
-                                    {isActive && (
-                                        <motion.div
-                                            layoutId="activeFilterPill"
-                                            className="filter-active-bg"
-                                            transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                                        />
-                                    )}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
+                <FilterBar
+                    items={categories}
+                    activeId={activeFilter}
+                    onChange={setActiveFilter}
+                    ariaLabel={t.a11y.skillsFilterGroup}
+                    layoutGroupId="skillsFilterPill"
+                />
 
-                {/* Skills Cards Grid */}
                 <div className="skills-grid">
-                    <AnimatePresence>
+                    <AnimatePresence mode="popLayout">
                         {filteredSkills.map((skill) => (
-                            <motion.div
+                            <motion.article
                                 key={skill.name}
-                                initial={{ opacity: 0, scale: 0.95 }}
+                                layout
+                                initial={{ opacity: 0, scale: 0.96 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.95 }}
+                                exit={{ opacity: 0, scale: 0.96 }}
                                 transition={{ duration: 0.2 }}
                                 className="skill-card"
                             >
-                                <div className="skill-accent-line" aria-hidden="true"></div>
+                                <div className="skill-accent-line" aria-hidden="true" />
                                 <div className="skill-top-row">
                                     <h3 className="skill-name">{skill.name}</h3>
                                 </div>
                                 <p className="skill-description">{skill.description}</p>
-                            </motion.div>
+                            </motion.article>
                         ))}
                     </AnimatePresence>
                 </div>

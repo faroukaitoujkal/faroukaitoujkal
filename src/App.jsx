@@ -1,7 +1,9 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
@@ -9,16 +11,40 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { Analytics } from '@vercel/analytics/react';
 
 const MentionsLegales = lazy(() => import('./pages/MentionsLegales'));
 const PolitiqueConfidentialite = lazy(() => import('./pages/PolitiqueConfidentialite'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
+const ScrollManager = () => {
+    const { pathname, hash } = useLocation();
+
+    useEffect(() => {
+        if (hash) {
+            const targetId = hash.slice(1);
+            const scrollTimer = window.setTimeout(() => {
+                const element = document.getElementById(targetId);
+                if (element) {
+                    window.scrollTo({
+                        top: targetId === 'home' ? 0 : element.offsetTop - 72,
+                        behavior: 'smooth',
+                    });
+                }
+            }, 50);
+            return () => window.clearTimeout(scrollTimer);
+        }
+
+        window.scrollTo(0, 0);
+        return undefined;
+    }, [pathname, hash]);
+
+    return null;
+};
+
 const MainContent = () => (
     <>
         <Navbar />
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
             <Hero />
             <Experience />
             <Skills />
@@ -29,33 +55,48 @@ const MainContent = () => (
     </>
 );
 
-function App() {
-    React.useEffect(() => {
-        if ('scrollRestoration' in window.history) {
-            window.history.scrollRestoration = 'manual';
-        }
-        window.scrollTo(0, 0);
-    }, []);
+const AppShell = () => {
+    const { t } = useLanguage();
 
     return (
-        <LanguageProvider>
-            <ThemeProvider>
-                <div className="app-container">
-                    <a href="#main-content" className="skip-link">Aller au contenu principal / Skip to main content</a>
-                    <Router>
-                        <Suspense fallback={<div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Loading...</div>}>
-                            <Routes>
-                                <Route path="/" element={<MainContent />} />
-                                <Route path="/mentions-legales" element={<MentionsLegales />} />
-                                <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
-                                <Route path="*" element={<NotFound />} />
-                            </Routes>
-                        </Suspense>
-                    </Router>
-                </div>
-                <Analytics />
-            </ThemeProvider>
-        </LanguageProvider>
+        <div className="app-container">
+            <a href="#main-content" className="skip-link">
+                {t.a11y.skipToContent}
+            </a>
+            <Router>
+                <ScrollManager />
+                <Suspense
+                    fallback={
+                        <div className="page-loading-fallback" role="status">
+                            {t.a11y.loading}
+                        </div>
+                    }
+                >
+                    <Routes>
+                        <Route path="/" element={<MainContent />} />
+                        <Route path="/mentions-legales" element={<MentionsLegales />} />
+                        <Route
+                            path="/politique-confidentialite"
+                            element={<PolitiqueConfidentialite />}
+                        />
+                        <Route path="*" element={<NotFound />} />
+                    </Routes>
+                </Suspense>
+            </Router>
+        </div>
+    );
+};
+
+function App() {
+    return (
+        <MotionConfig reducedMotion="user">
+            <LanguageProvider>
+                <ThemeProvider>
+                    <AppShell />
+                    <Analytics />
+                </ThemeProvider>
+            </LanguageProvider>
+        </MotionConfig>
     );
 }
 

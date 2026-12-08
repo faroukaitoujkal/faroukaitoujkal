@@ -1,58 +1,82 @@
 import React, { useState, useRef } from 'react';
-import { useLanguage } from '../context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle, Copy } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import { useLanguage } from '../context/LanguageContext';
+import { profile } from '../data/profile';
 import SectionContainer from './SectionContainer';
+import SectionHeader from './SectionHeader';
 import './Contact.css';
+
+const SUBMIT_COOLDOWN_MS = 30000;
 
 const Contact = () => {
     const { t } = useLanguage();
-    const form = useRef();
+    const form = useRef(null);
+    const lastSubmitRef = useRef(0);
 
     const [formState, setFormState] = useState({
         user_name: '',
         user_email: '',
         subject: '',
-        message: ''
+        message: '',
+        website: '', // Honeypot anti-spam
     });
 
     const [status, setStatus] = useState({
         submitting: false,
         success: false,
-        error: false,
-        errors: {}
+        errorMessage: '',
+        errors: {},
     });
 
     const [copied, setCopied] = useState(false);
 
-    const handleCopyEmail = () => {
-        navigator.clipboard.writeText(t.contact.emailValue);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(profile.email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            window.location.href = `mailto:${profile.email}`;
+        }
     };
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormState(prev => ({ ...prev, [name]: value }));
-        // Clear error when typing
+        setFormState((prev) => ({ ...prev, [name]: value }));
+
         if (status.errors[name]) {
-            setStatus(prev => ({
+            setStatus((prev) => ({
                 ...prev,
-                errors: { ...prev.errors, [name]: '' }
+                errors: { ...prev.errors, [name]: '' },
             }));
         }
     };
 
     const validate = () => {
         const newErrors = {};
-        if (!formState.user_name.trim()) newErrors.user_name = 'Required';
-        if (!formState.user_email.trim()) {
-            newErrors.user_email = 'Required';
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.user_email)) {
-            newErrors.user_email = 'Invalid email address';
+        const nameTrimmed = formState.user_name.trim();
+        const emailTrimmed = formState.user_email.trim();
+        const messageTrimmed = formState.message.trim();
+
+        if (!nameTrimmed) {
+            newErrors.user_name = t.contact.form.validation.nameRequired;
+        } else if (nameTrimmed.length < 2) {
+            newErrors.user_name = t.contact.form.validation.nameTooShort;
         }
-        if (!formState.message.trim()) newErrors.message = 'Required';
+
+        if (!emailTrimmed) {
+            newErrors.user_email = t.contact.form.validation.emailRequired;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailTrimmed)) {
+            newErrors.user_email = t.contact.form.validation.emailInvalid;
+        }
+
+        if (!messageTrimmed) {
+            newErrors.message = t.contact.form.validation.messageRequired;
+        } else if (messageTrimmed.length < 10) {
+            newErrors.message = t.contact.form.validation.messageTooShort;
+        }
 
         return newErrors;
     };
@@ -60,43 +84,70 @@ const Contact = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const validationErrors = validate();
-        if (Object.keys(validationErrors).length > 0) {
-            setStatus(prev => ({ ...prev, errors: validationErrors }));
+        // Silently ignore automated bots filling the hidden honeypot field
+        if (formState.website) {
+            setStatus({ submitting: false, success: true, errorMessage: '', errors: {} });
+            setFormState({ user_name: '', user_email: '', subject: '', message: '', website: '' });
             return;
         }
 
-        setStatus({ submitting: true, success: false, error: false, errors: {} });
+        const validationErrors = validate();
+        if (Object.keys(validationErrors).length > 0) {
+            setStatus((prev) => ({ ...prev, errors: validationErrors, errorMessage: '' }));
+            return;
+        }
+
+        const now = Date.now();
+        if (now - lastSubmitRef.current < SUBMIT_COOLDOWN_MS) {
+            setStatus((prev) => ({
+                ...prev,
+                errorMessage: t.contact.form.rateLimited,
+            }));
+            return;
+        }
+
+        const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+        const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+        const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+        if (!serviceId || !templateId || !publicKey) {
+            setStatus({
+                submitting: false,
+                success: false,
+                errorMessage: t.contact.form.configMissing,
+                errors: {},
+            });
+            return;
+        }
+
+        setStatus({ submitting: true, success: false, errorMessage: '', errors: {} });
 
         try {
-            const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-            const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-            const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
             await emailjs.sendForm(serviceId, templateId, form.current, {
-                publicKey: publicKey,
+                publicKey,
             });
 
-            setStatus({ submitting: false, success: true, error: false, errors: {} });
-            setFormState({ user_name: '', user_email: '', subject: '', message: '' });
+            lastSubmitRef.current = Date.now();
+            setStatus({ submitting: false, success: true, errorMessage: '', errors: {} });
+            setFormState({ user_name: '', user_email: '', subject: '', message: '', website: '' });
 
             setTimeout(() => {
-                setStatus(prev => ({ ...prev, success: false }));
+                setStatus((prev) => ({ ...prev, success: false }));
             }, 5000);
-
-        } catch (error) {
-            console.error('Email send error:', error);
-            setStatus({ submitting: false, success: false, error: true, errors: {} });
+        } catch {
+            setStatus({
+                submitting: false,
+                success: false,
+                errorMessage: t.contact.form.error,
+                errors: {},
+            });
         }
     };
 
     return (
         <SectionContainer id="contact" className="contact-section">
             <div className="container">
-                <div className="section-header">
-                    <h2 className="section-title">{t.contact.title}</h2>
-                    <p className="section-subtitle">{t.contact.subtitle}</p>
-                </div>
+                <SectionHeader title={t.contact.title} subtitle={t.contact.subtitle} />
 
                 <div className="contact-wrapper">
                     {/* Contact Info Column */}
@@ -116,8 +167,12 @@ const Contact = () => {
                                     <MapPin size={22} aria-hidden="true" />
                                 </div>
                                 <div className="contact-detail-content">
-                                    <span className="contact-detail-label">{t.contact.locationLabel}</span>
-                                    <span className="contact-detail-value">{t.contact.locationValue}</span>
+                                    <span className="contact-detail-label">
+                                        {t.contact.locationLabel}
+                                    </span>
+                                    <span className="contact-detail-value">
+                                        {t.contact.locationValue}
+                                    </span>
                                 </div>
                             </div>
 
@@ -126,8 +181,12 @@ const Contact = () => {
                                     <Phone size={22} aria-hidden="true" />
                                 </div>
                                 <div className="contact-detail-content">
-                                    <span className="contact-detail-label">{t.contact.phoneLabel}</span>
-                                    <span className="contact-detail-value">{t.contact.phoneValue}</span>
+                                    <span className="contact-detail-label">
+                                        {t.contact.phoneLabel}
+                                    </span>
+                                    <a href={profile.phoneHref} className="contact-detail-link">
+                                        {profile.phone}
+                                    </a>
                                 </div>
                             </div>
 
@@ -136,14 +195,21 @@ const Contact = () => {
                                     <Mail size={22} aria-hidden="true" />
                                 </div>
                                 <div className="contact-detail-content">
-                                    <span className="contact-detail-label">{t.contact.emailLabel}</span>
+                                    <span className="contact-detail-label">
+                                        {t.contact.emailLabel}
+                                    </span>
                                     <button
+                                        type="button"
                                         onClick={handleCopyEmail}
                                         className="contact-email-btn"
-                                        aria-label="Copier l'adresse email"
+                                        aria-label={t.a11y.copyEmail}
                                     >
-                                        <span>{t.contact.emailValue}</span>
-                                        <Copy size={16} aria-hidden="true" />
+                                        <span>{profile.email}</span>
+                                        {copied ? (
+                                            <Check size={16} aria-hidden="true" />
+                                        ) : (
+                                            <Copy size={16} aria-hidden="true" />
+                                        )}
                                     </button>
                                 </div>
                             </div>
@@ -158,43 +224,95 @@ const Contact = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.1 }}
                     >
-                        <form ref={form} onSubmit={handleSubmit} className="contact-form" noValidate>
+                        <form
+                            ref={form}
+                            onSubmit={handleSubmit}
+                            className="contact-form"
+                            noValidate
+                        >
+                            {/* Honeypot anti-spam */}
+                            <div className="sr-only" aria-hidden="true">
+                                <label htmlFor="website">Website</label>
+                                <input
+                                    type="text"
+                                    id="website"
+                                    name="website"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    value={formState.website}
+                                    onChange={handleChange}
+                                />
+                            </div>
+
                             <div className="form-group">
-                                <label htmlFor="user_name" className="form-label">{t.contact.form.name}</label>
+                                <label htmlFor="user_name" className="form-label">
+                                    {t.contact.form.name}
+                                </label>
                                 <input
                                     type="text"
                                     id="user_name"
                                     name="user_name"
+                                    autoComplete="name"
+                                    maxLength={100}
                                     value={formState.user_name}
                                     onChange={handleChange}
                                     className={`form-input ${status.errors.user_name ? 'error' : ''}`}
                                     placeholder={t.contact.form.placeholders.name}
                                     aria-invalid={status.errors.user_name ? 'true' : 'false'}
+                                    aria-describedby={
+                                        status.errors.user_name ? 'user_name-error' : undefined
+                                    }
                                 />
-                                {status.errors.user_name && <span className="form-error-msg">{status.errors.user_name}</span>}
+                                {status.errors.user_name && (
+                                    <span
+                                        id="user_name-error"
+                                        className="form-error-msg"
+                                        role="alert"
+                                    >
+                                        {status.errors.user_name}
+                                    </span>
+                                )}
                             </div>
 
                             <div className="form-group">
-                                <label htmlFor="user_email" className="form-label">{t.contact.form.email}</label>
+                                <label htmlFor="user_email" className="form-label">
+                                    {t.contact.form.email}
+                                </label>
                                 <input
                                     type="email"
                                     id="user_email"
                                     name="user_email"
+                                    autoComplete="email"
+                                    maxLength={150}
                                     value={formState.user_email}
                                     onChange={handleChange}
                                     className={`form-input ${status.errors.user_email ? 'error' : ''}`}
                                     placeholder={t.contact.form.placeholders.email}
                                     aria-invalid={status.errors.user_email ? 'true' : 'false'}
+                                    aria-describedby={
+                                        status.errors.user_email ? 'user_email-error' : undefined
+                                    }
                                 />
-                                {status.errors.user_email && <span className="form-error-msg">{status.errors.user_email}</span>}
+                                {status.errors.user_email && (
+                                    <span
+                                        id="user_email-error"
+                                        className="form-error-msg"
+                                        role="alert"
+                                    >
+                                        {status.errors.user_email}
+                                    </span>
+                                )}
                             </div>
 
                             <div className="form-group">
-                                <label htmlFor="subject" className="form-label">{t.contact.form.subject}</label>
+                                <label htmlFor="subject" className="form-label">
+                                    {t.contact.form.subject}
+                                </label>
                                 <input
                                     type="text"
                                     id="subject"
                                     name="subject"
+                                    maxLength={150}
                                     value={formState.subject}
                                     onChange={handleChange}
                                     className="form-input"
@@ -203,7 +321,9 @@ const Contact = () => {
                             </div>
 
                             <div className="form-group">
-                                <label htmlFor="message" className="form-label">{t.contact.form.message}</label>
+                                <label htmlFor="message" className="form-label">
+                                    {t.contact.form.message}
+                                </label>
                                 <textarea
                                     id="message"
                                     name="message"
@@ -212,12 +332,23 @@ const Contact = () => {
                                     className={`form-input form-textarea ${status.errors.message ? 'error' : ''}`}
                                     placeholder={t.contact.form.placeholders.message}
                                     aria-invalid={status.errors.message ? 'true' : 'false'}
+                                    aria-describedby={
+                                        status.errors.message ? 'message-error' : undefined
+                                    }
                                     maxLength={500}
                                 />
                                 <div className="form-char-count">
                                     {formState.message.length}/500
                                 </div>
-                                {status.errors.message && <span className="form-error-msg">{status.errors.message}</span>}
+                                {status.errors.message && (
+                                    <span
+                                        id="message-error"
+                                        className="form-error-msg"
+                                        role="alert"
+                                    >
+                                        {status.errors.message}
+                                    </span>
+                                )}
                             </div>
 
                             <button
@@ -235,7 +366,6 @@ const Contact = () => {
                                 )}
                             </button>
 
-                            {/* Status Messages */}
                             <AnimatePresence>
                                 {status.success && (
                                     <motion.div
@@ -243,21 +373,25 @@ const Contact = () => {
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0 }}
                                         className="form-status-msg success"
+                                        role="status"
+                                        aria-live="polite"
                                     >
                                         <CheckCircle2 size={20} aria-hidden="true" />
                                         <span>{t.contact.form.success}</span>
                                     </motion.div>
                                 )}
 
-                                {status.error && (
+                                {status.errorMessage && (
                                     <motion.div
                                         initial={{ opacity: 0, y: -10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0 }}
                                         className="form-status-msg error"
+                                        role="alert"
+                                        aria-live="assertive"
                                     >
                                         <AlertCircle size={20} aria-hidden="true" />
-                                        <span>{t.contact.form.error}</span>
+                                        <span>{status.errorMessage}</span>
                                     </motion.div>
                                 )}
                             </AnimatePresence>
@@ -266,7 +400,6 @@ const Contact = () => {
                 </div>
             </div>
 
-            {/* Copy Toast Indicator */}
             <AnimatePresence>
                 {copied && (
                     <motion.div
@@ -274,7 +407,8 @@ const Contact = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
                         className="copy-toast"
-                        role="alert"
+                        role="status"
+                        aria-live="polite"
                     >
                         {t.contact.copied}
                     </motion.div>

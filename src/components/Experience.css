@@ -66,7 +66,9 @@
   background-color: var(--bg-main);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .experience-card:hover {
@@ -133,7 +135,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  margin: 0 0 1.5rem 0;
+  padding: 0;
+  list-style: none;
 }
 
 .exp-point-item {
@@ -205,20 +209,20 @@
     flex-direction: column;
     align-items: flex-start;
   }
-  
+
   .exp-meta {
     align-items: flex-start;
   }
-  
+
   .experience-card {
     padding: 1.5rem;
   }
-  
+
   .experience-tabs {
     flex-direction: column;
     width: 100%;
   }
-  
+
   .tab-btn {
     width: 100%;
     justify-content: center;

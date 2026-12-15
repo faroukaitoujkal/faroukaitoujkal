@@ -30,6 +30,7 @@ export const en = {
         enlargedImageAlt: 'Enlarged preview',
         closeModal: 'Close dialog',
         copyEmail: 'Copy email address',
+        legalNav: 'Legal navigation',
     },
     nav: {
         home: 'Home',

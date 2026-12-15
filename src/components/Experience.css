@@ -102,7 +102,7 @@
 .exp-company {
   font-size: 1.025rem;
   font-weight: 500;
-  color: var(--accent-primary);
+  color: var(--accent-text);
   display: flex;
   align-items: center;
   gap: 0.4rem;

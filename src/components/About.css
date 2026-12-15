@@ -80,7 +80,7 @@
   font-family: var(--font-mono);
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--accent-primary);
+  color: var(--accent-text);
 }
 
 .about-stat-label {

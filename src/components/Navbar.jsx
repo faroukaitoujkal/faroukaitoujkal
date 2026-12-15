@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Menu, X, Sun, Moon, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -13,6 +13,8 @@ const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState(sections[0] || 'home');
+    const mobileToggleRef = useRef(null);
+    const firstMobileLinkRef = useRef(null);
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -59,15 +61,21 @@ const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
         }
 
         document.body.style.overflow = 'hidden';
+        const focusTimer = window.setTimeout(() => {
+            firstMobileLinkRef.current?.focus();
+        }, 40);
+
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') {
                 setIsMobileMenuOpen(false);
+                mobileToggleRef.current?.focus();
             }
         };
 
         window.addEventListener('keydown', handleKeyDown);
         return () => {
             document.body.style.overflow = '';
+            window.clearTimeout(focusTimer);
             window.removeEventListener('keydown', handleKeyDown);
         };
     }, [isMobileMenuOpen]);
@@ -173,6 +181,7 @@ const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
 
                     {/* Mobile Menu Toggle */}
                     <button
+                        ref={mobileToggleRef}
                         type="button"
                         className="icon-btn mobile-toggle"
                         onClick={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -212,9 +221,10 @@ const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
                             transition={{ type: 'tween', duration: 0.25 }}
                         >
                             <div className="mobile-nav-links">
-                                {navItems.map((item) => (
+                                {navItems.map((item, idx) => (
                                     <a
                                         key={item.id}
+                                        ref={idx === 0 ? firstMobileLinkRef : undefined}
                                         href={`/#${item.id}`}
                                         className={`mobile-link ${activeSection === item.id ? 'active' : ''}`}
                                         onClick={(e) => {

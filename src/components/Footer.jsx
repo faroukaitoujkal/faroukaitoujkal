@@ -27,7 +27,7 @@ const Footer = () => {
 
                     <p className="footer-tagline">{t.footer.tagline}</p>
 
-                    <nav className="footer-links" aria-label="Legal navigation">
+                    <nav className="footer-links" aria-label={t.a11y.legalNav}>
                         <Link to="/mentions-legales" onClick={scrollToTop} className="footer-link">
                             {t.footer.legal}
                         </Link>

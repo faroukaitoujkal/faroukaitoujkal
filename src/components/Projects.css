@@ -113,9 +113,9 @@
   font-size: 0.78rem;
   font-weight: 600;
   font-family: var(--font-mono);
-  color: var(--accent-primary);
-  background-color: rgba(var(--accent-primary-rgb), 0.1);
-  border: 1px solid rgba(var(--accent-primary-rgb), 0.24);
+  color: var(--accent-text);
+  background-color: rgba(var(--accent-primary-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-primary-rgb), 0.28);
 }
 
 .project-title {

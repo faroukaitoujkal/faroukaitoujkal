@@ -24,6 +24,7 @@ const Projects = () => {
     const { t, language } = useLanguage();
     const [activeFilter, setActiveFilter] = useState('all');
     const [selectedProject, setSelectedProject] = useState(null);
+    const modalRef = useRef(null);
     const modalCloseRef = useRef(null);
     const lastFocusedRef = useRef(null);
 
@@ -57,6 +58,25 @@ const Projects = () => {
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') {
                 closeProjectModal();
+                return;
+            }
+
+            if (e.key === 'Tab' && modalRef.current) {
+                const focusables = modalRef.current.querySelectorAll(
+                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                );
+                if (focusables.length === 0) return;
+
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         };
 
@@ -197,6 +217,7 @@ const Projects = () => {
                             onClick={closeProjectModal}
                         >
                             <motion.div
+                                ref={modalRef}
                                 initial={{ scale: 0.96, opacity: 0, y: 12 }}
                                 animate={{ scale: 1, opacity: 1, y: 0 }}
                                 exit={{ scale: 0.96, opacity: 0, y: 12 }}

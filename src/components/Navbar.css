@@ -72,7 +72,7 @@
 }
 
 .nav-link.active {
-  color: var(--accent-primary);
+  color: var(--accent-text);
 }
 
 .nav-link::after {
@@ -183,7 +183,7 @@
 
 .mobile-link.active,
 .mobile-link:hover {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background-color: var(--bg-tertiary);
 }
 

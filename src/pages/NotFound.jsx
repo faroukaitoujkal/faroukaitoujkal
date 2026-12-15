@@ -11,6 +11,18 @@ const NotFound = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
         document.title = t.seo.notFoundTitle;
+
+        const robotsMeta = document.querySelector('meta[name="robots"]');
+        const previousRobots = robotsMeta?.getAttribute('content');
+        if (robotsMeta) {
+            robotsMeta.setAttribute('content', 'noindex, follow');
+        }
+
+        return () => {
+            if (robotsMeta && previousRobots) {
+                robotsMeta.setAttribute('content', previousRobots);
+            }
+        };
     }, [t.seo.notFoundTitle]);
 
     return (

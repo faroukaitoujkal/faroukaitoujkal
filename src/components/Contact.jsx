@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
-import emailjs from '@emailjs/browser';
 import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
 import SectionContainer from './SectionContainer';
@@ -123,6 +122,7 @@ const Contact = () => {
         setStatus({ submitting: true, success: false, errorMessage: '', errors: {} });
 
         try {
+            const { default: emailjs } = await import('@emailjs/browser');
             await emailjs.sendForm(serviceId, templateId, form.current, {
                 publicKey,
             });

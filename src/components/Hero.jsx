@@ -1,10 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Download, ArrowRight, FolderKanban, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
-import { slideInLeft } from '../utils/animations';
-import SectionContainer from './SectionContainer';
 import SocialLinks from './SocialLinks';
 import './Hero.css';
 
@@ -12,14 +9,9 @@ const Hero = () => {
     const { t } = useLanguage();
 
     return (
-        <SectionContainer id="home" className="hero-section">
+        <section id="home" className="section hero-section">
             <div className="container hero-container">
-                <motion.div
-                    className="hero-content"
-                    variants={slideInLeft}
-                    initial="hidden"
-                    animate="visible"
-                >
+                <div className="hero-content">
                     <div className="status-badge" role="status">
                         <span className="status-dot" aria-hidden="true" />
                         <span>{t.hero.status}</span>
@@ -62,18 +54,15 @@ const Hero = () => {
                         linkClassName="hero-social-link"
                         iconSize={22}
                     />
-                </motion.div>
+                </div>
 
-                <motion.div
-                    className="hero-visual"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.15 }}
-                >
+                <div className="hero-visual">
                     <div className="avatar-frame">
                         <div className="image-wrapper">
                             <img
                                 src={profile.avatarPath}
+                                srcSet="/assets/images/avatar-320.webp 320w, /assets/images/avatar.webp 640w"
+                                sizes="(max-width: 968px) 260px, 320px"
                                 alt={t.hero.avatarAlt}
                                 width="320"
                                 height="320"
@@ -83,9 +72,9 @@ const Hero = () => {
                             />
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
-        </SectionContainer>
+        </section>
     );
 };
 

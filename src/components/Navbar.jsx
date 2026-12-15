@@ -110,7 +110,7 @@ const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
         label: t.nav[id],
     }));
 
-    const langLabel = language === 'fr' ? t.a11y.switchToEn : t.a11y.switchToFr;
+    const langLabel = `${language.toUpperCase()} — ${language === 'fr' ? t.a11y.switchToEn : t.a11y.switchToFr}`;
     const themeLabel = isDark ? t.nav.themeLight : t.nav.themeDark;
 
     return (
@@ -127,7 +127,7 @@ const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
                             scrollTo('home');
                         }}
                         className="nav-logo"
-                        aria-label={t.a11y.backHome}
+                        aria-label={`${profile.brand.prefix}${profile.brand.suffix} — ${t.a11y.backHome}`}
                     >
                         {profile.brand.prefix}
                         <span className="logo-accent">{profile.brand.suffix}</span>

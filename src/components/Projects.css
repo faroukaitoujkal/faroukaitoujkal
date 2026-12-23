@@ -95,6 +95,13 @@
   transform: scale(1);
 }
 
+@media (hover: none) {
+  .zoom-indicator {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
 /* Card Content Details */
 .project-details {
   padding: 1.75rem;
@@ -226,6 +233,7 @@
 }
 
 .project-modal-image-wrap {
+  flex-shrink: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-color);
@@ -285,10 +293,20 @@
 .project-modal-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
   padding: 1.125rem 1.75rem;
   border-top: 1px solid var(--border-color);
   background-color: var(--bg-main);
+}
+
+.project-private-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 /* Responsive */
@@ -325,5 +343,11 @@
 
   .project-modal-footer .btn {
     flex: 1 1 100%;
+  }
+
+  .project-private-note {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
   }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, ShieldCheck, GraduationCap, Quote } from 'lucide-react';
+import { Layers, ShieldCheck, GraduationCap, Quote, Languages } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import SectionContainer from './SectionContainer';
 import SectionHeader from './SectionHeader';
@@ -25,6 +25,23 @@ const About = () => {
                         transition={{ duration: 0.4 }}
                     >
                         <p className="about-description">{t.about.description}</p>
+                        {t.about.languages && (
+                            <div className="about-languages">
+                                <span className="about-languages-label">
+                                    <Languages
+                                        size={16}
+                                        className="about-languages-icon"
+                                        aria-hidden="true"
+                                    />
+                                    {t.about.languagesLabel}
+                                </span>
+                                {t.about.languages.map((lang) => (
+                                    <span key={lang.name} className="about-lang-pill">
+                                        {lang.name} <strong>{lang.level}</strong>
+                                    </span>
+                                ))}
+                            </div>
+                        )}
                         <blockquote className="about-quote">
                             <Quote size={18} className="about-quote-icon" aria-hidden="true" />
                             <span>{t.about.quote}</span>

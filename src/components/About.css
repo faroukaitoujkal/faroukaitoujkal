@@ -1,7 +1,5 @@
 .about-section {
-  background-color: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-main);
 }
 
 .about-top-grid {
@@ -13,7 +11,7 @@
 }
 
 .about-narrative-card {
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 2rem;
@@ -30,11 +28,51 @@
   margin: 0;
 }
 
+.about-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.about-languages-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-right: 0.2rem;
+}
+
+.about-languages-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.about-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.about-lang-pill strong {
+  font-family: var(--font-mono);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
 .about-quote {
   margin: 0;
   padding: 0.875rem 1.25rem;
   border-left: 3px solid var(--accent-primary);
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-main);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   display: flex;
   align-items: flex-start;
@@ -58,7 +96,7 @@
 }
 
 .about-stat-card {
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 1.35rem 1.25rem;
@@ -96,7 +134,7 @@
 }
 
 .about-highlight-card {
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 1.75rem;
@@ -116,7 +154,7 @@
   width: 42px;
   height: 42px;
   border-radius: var(--radius-md);
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-main);
   border: 1px solid var(--border-color);
   color: var(--accent-primary);
   display: flex;

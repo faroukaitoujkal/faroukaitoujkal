@@ -59,10 +59,10 @@ const MainContent = () => (
         <main id="main-content" tabIndex={-1}>
             <Hero />
             <Suspense fallback={null}>
-                <About />
-                <Skills />
                 <Projects />
                 <Experience />
+                <Skills />
+                <About />
                 <Contact />
             </Suspense>
         </main>

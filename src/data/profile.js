@@ -29,5 +29,5 @@ export const profile = {
             href: 'mailto:faroukaitoujkal@gmail.com',
         },
     ],
-    navSections: ['about', 'skills', 'projects', 'experience', 'contact'],
+    navSections: ['projects', 'experience', 'skills', 'about', 'contact'],
 };

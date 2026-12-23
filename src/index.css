@@ -215,6 +215,7 @@ main:focus {
 .section {
   padding: var(--space-section) 0;
   position: relative;
+  scroll-margin-top: 72px;
 }
 
 /* Common Components */

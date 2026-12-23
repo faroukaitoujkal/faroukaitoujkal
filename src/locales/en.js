@@ -1,8 +1,8 @@
 export const en = {
     seo: {
-        title: 'Ait Oujkal Farouk | .NET / C# Developer, Business Analyst & IT Trainer',
+        title: 'Ait Oujkal Farouk | Software Developer (.NET / C# & Full-Stack)',
         description:
-            'Portfolio of Ait Oujkal Farouk, Junior Software Developer (.NET/C#, Full-Stack) & IT Trainer in Brussels. Open to Developer and Business Analyst opportunities, including in the public sector.',
+            'Portfolio of Ait Oujkal Farouk, Junior Software Developer (.NET/C#, Full-Stack) in Brussels. Currently IT Trainer, open to Software Developer opportunities, including in the public sector.',
         legalTitle: 'Legal Notice | Ait Oujkal Farouk',
         privacyTitle: 'Privacy Policy | Ait Oujkal Farouk',
         notFoundTitle: '404 - Page Not Found | Ait Oujkal Farouk',
@@ -43,55 +43,61 @@ export const en = {
         themeDark: 'Switch to dark mode',
     },
     hero: {
-        status: 'Open to Developer & Business Analyst roles',
+        status: 'Open to Software Developer roles',
         greeting: "Hello, I'm",
-        role: '.NET / C# Developer · Business Analyst · IT Trainer',
+        role: 'Software Developer · .NET / C# & Full-Stack',
         description:
-            'Junior Software Developer and IT Trainer based in Brussels, building reliable web and desktop applications (.NET/C#, TypeScript, React, SQL). Seeking a Developer or Business Analyst position, with a strong interest in public-sector digital projects.',
+            'I build reliable web and desktop applications (.NET/C#, TypeScript, React, Angular, SQL). Looking for my next Software Developer role.',
         viewProjects: 'View Projects',
         cta: 'Contact Me',
-        downloadCV: 'Download CV',
+        downloadCV: 'CV (PDF · EN)',
         location: 'Brussels, Belgium',
-        avatarAlt: 'Portrait of Ait Oujkal Farouk, Software Developer and IT Trainer',
+        avatarAlt: 'Portrait of Ait Oujkal Farouk, Software Developer',
     },
     about: {
         title: 'About Me',
         subtitle:
-            'Combining software engineering rigor, functional analysis, and clear technical communication.',
+            'Combining software engineering rigor, clean architecture, and clear technical communication.',
         description:
-            'Graduated in Application Development and working as an IT Trainer in Brussels, I bridge technical implementation (.NET/C#, TypeScript, SQL) and user needs. I am eager to contribute to structured, high-impact teams as a Developer or Business Analyst, particularly within public-interest and public-sector initiatives.',
+            "Holder of a Bachelor's degree in Application Development (HELB Ilya Prigogine) and currently working as an IT Trainer in Brussels, I value clean architecture and clear technical communication. Eager to join structured teams, with a strong interest in public-sector initiatives.",
+        languagesLabel: 'Languages:',
+        languages: [
+            { name: 'French', level: 'C2' },
+            { name: 'English', level: 'B2' },
+            { name: 'Dutch', level: 'A1' },
+        ],
         stats: [
             { value: '.NET / C#', label: 'Backend & OOP Architecture' },
-            { value: 'Full-Stack', label: 'React, Angular & Node.js' },
-            { value: 'Business Analysis', label: 'Specs, SQL & Agile' },
-            { value: 'Brussels', label: 'IT Trainer & On-site / Hybrid' },
+            { value: 'Full-Stack', label: 'React, Angular, Next.js & Node.js' },
+            { value: 'Real-Time', label: 'WebSockets, SignalR & SQL' },
+            { value: 'Brussels', label: 'IT Trainer · On-site / Hybrid' },
         ],
         highlights: [
             {
                 title: 'End-to-End Delivery',
-                desc: 'From requirements gathering and relational data modeling to secure REST APIs and accessible user interfaces.',
+                desc: 'From relational data modeling to secure REST APIs, real-time services, and accessible user interfaces.',
             },
             {
                 title: 'Architecture & Clean Code',
                 desc: 'Committed to MVC separation of concerns, strict typing with C# and TypeScript, and maintainable codebases.',
             },
             {
-                title: 'Pedagogy & Functional Mindset',
-                desc: 'Experience as an IT Trainer helps me translate complex technical concepts clearly for stakeholders and users.',
+                title: 'Pedagogy & Collaboration',
+                desc: 'Working as an IT Trainer strengthens my ability to document clearly, share knowledge, and collaborate effectively across technical teams.',
             },
         ],
-        quote: 'Transforming business needs into clear, reliable, and sustainable digital solutions.',
+        quote: 'Building clear, reliable, and sustainable software solutions.',
     },
     skills: {
         title: 'Technical Skills',
         subtitle:
-            'A structured stack spanning backend, frontend, relational databases, and functional analysis.',
+            'A structured stack spanning backend, frontend, relational databases, and development tools.',
         categories: {
             all: 'All Skills',
             frontend: 'Frontend',
             backend: 'Backend & APIs',
-            database: 'Databases & Real-time',
-            tools: 'Analysis & Tools',
+            database: 'Databases & Real-Time',
+            tools: 'Tools & Agile',
         },
     },
     projects: {
@@ -103,6 +109,7 @@ export const en = {
         filterRealtime: 'Real-Time / Web',
         filterDesktop: 'Desktop Software',
         viewCode: 'Source Code',
+        privateRepo: 'Private source code',
         viewDetails: 'Technical Details',
         liveDemo: 'Live Demo',
         modalHighlightsTitle: 'Key Technical Highlights',
@@ -119,10 +126,10 @@ export const en = {
     },
     contact: {
         title: "Let's Connect",
-        subtitle: 'Have a Developer or Business Analyst opportunity in mind? Let us talk.',
+        subtitle: "Have a Software Developer opportunity in mind? Let's talk.",
         message: 'Ready to contribute to your next software or digital project.',
         infoDescription:
-            'Actively looking for Junior Developer (.NET/C#, Full-Stack) or Business Analyst opportunities in Brussels (on-site or hybrid), including in the public sector. Feel free to reach out by form, email, or phone.',
+            'Open to on-site or hybrid opportunities in Brussels. Reach out via the form, email, or phone.',
         locationLabel: 'Location',
         locationValue: 'Brussels, Belgium',
         phoneLabel: 'Phone',
@@ -151,13 +158,13 @@ export const en = {
             placeholders: {
                 name: 'Alex Martin',
                 email: 'alex.martin@example.com',
-                subject: 'Developer / Business Analyst opportunity',
+                subject: 'Software Developer opportunity',
                 message: 'Hello Farouk...',
             },
         },
     },
     footer: {
-        copyright: 'Ait Oujkal Farouk — Software Developer & IT Trainer',
+        copyright: 'Ait Oujkal Farouk — Software Developer',
         tagline: 'Designing clear, reliable, and accessible software solutions.',
         rights: 'All rights reserved.',
         legal: 'Legal Notice',
@@ -189,7 +196,7 @@ export const en = {
             {
                 title: '1. Data Processing',
                 content:
-                    'Personal data collected through the contact form (name, email, subject, message) is solely used to respond to your inquiry and is never shared or sold.',
+                    'Personal data submitted through the contact form (name, email, subject, message) is processed by the third-party service EmailJS to deliver your message by email. It is used solely to respond to your inquiry and is never sold or shared for commercial purposes.',
             },
             {
                 title: '2. Cookies & Analytics',

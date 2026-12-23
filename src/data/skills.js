@@ -32,11 +32,27 @@ const skillsData = [
         },
     },
     {
+        name: 'Next.js',
+        category: 'frontend',
+        description: {
+            en: 'Full-stack React framework, App Router, server-side rendering, API routes',
+            fr: 'Framework React full-stack, App Router, rendu serveur et routes API',
+        },
+    },
+    {
         name: 'Angular',
         category: 'frontend',
         description: {
             en: 'Enterprise frontend framework, RxJS, TypeScript services',
             fr: "Framework d'entreprise, injection de dépendances, services et RxJS",
+        },
+    },
+    {
+        name: 'Tailwind CSS',
+        category: 'frontend',
+        description: {
+            en: 'Utility-first styling, responsive layouts, consistent design systems',
+            fr: 'CSS utilitaire, interfaces responsives et systèmes de design cohérents',
         },
     },
     {
@@ -61,6 +77,14 @@ const skillsData = [
         description: {
             en: 'Core OOP, multi-threading, software development principles',
             fr: 'Fondamentaux POO rigoureux, multithreading, structures de données',
+        },
+    },
+    {
+        name: 'Spring Boot',
+        category: 'backend',
+        description: {
+            en: 'Java backend framework for building structured REST APIs and services',
+            fr: "Framework backend Java pour la création d'APIs REST et de services structurés",
         },
     },
     {
@@ -104,11 +128,11 @@ const skillsData = [
         },
     },
     {
-        name: 'Business Analysis & Agile',
+        name: 'Agile',
         category: 'tools',
         description: {
-            en: 'Requirements gathering, functional specs, Jira & Kanban delivery',
-            fr: 'Recueil des besoins, spécifications fonctionnelles, suivi Jira et Kanban',
+            en: 'Iterative sprint delivery, Jira & Kanban workflows',
+            fr: 'Livraison en sprints, suivi Jira et Kanban',
         },
     },
 ];

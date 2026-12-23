@@ -67,7 +67,8 @@ const Hero = () => {
                                 width="320"
                                 height="320"
                                 loading="eager"
-                                fetchPriority="high"
+                                // eslint-disable-next-line react/no-unknown-property
+                                fetchpriority="high"
                                 decoding="async"
                             />
                         </div>

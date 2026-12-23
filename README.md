@@ -1,6 +1,6 @@
 # Ait Oujkal Farouk — Portfolio
 
-Portfolio personnel de **Ait Oujkal Farouk**, développeur logiciel (.NET/C#, Full-Stack) et formateur IT à Bruxelles, à la recherche d'un poste de Développeur ou de Business Analyst IT (secteur public & privé).
+Portfolio personnel de **Ait Oujkal Farouk**, développeur logiciel (.NET/C#, Full-Stack) à Bruxelles, actuellement formateur IT et à la recherche d'un poste de Développeur logiciel.
 
 🔗 **Site en production :** [https://farouk-aitoujkal.vercel.app/](https://farouk-aitoujkal.vercel.app/)
 

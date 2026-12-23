@@ -1,8 +1,8 @@
 export const fr = {
     seo: {
-        title: 'Ait Oujkal Farouk | Développeur .NET / C#, Business Analyst & Formateur IT',
+        title: 'Ait Oujkal Farouk | Développeur Logiciel (.NET / C# & Full-Stack)',
         description:
-            'Portfolio de Ait Oujkal Farouk, développeur junior (.NET/C#, Full-Stack) et formateur IT à Bruxelles. À la recherche d’un poste de développeur ou Business Analyst, avec un intérêt pour le secteur public.',
+            'Portfolio de Ait Oujkal Farouk, développeur logiciel junior (.NET/C#, Full-Stack) à Bruxelles. Actuellement formateur IT, à la recherche d’un poste de développeur logiciel, notamment dans le secteur public.',
         legalTitle: 'Mentions Légales | Ait Oujkal Farouk',
         privacyTitle: 'Politique de Confidentialité | Ait Oujkal Farouk',
         notFoundTitle: '404 - Page Introuvable | Ait Oujkal Farouk',
@@ -43,55 +43,61 @@ export const fr = {
         themeDark: 'Passer au thème sombre',
     },
     hero: {
-        status: 'Ouvert aux opportunités Développeur & Business Analyst',
+        status: 'Ouvert aux opportunités Développeur Logiciel',
         greeting: 'Bonjour, je suis',
-        role: 'Développeur .NET / C# · Business Analyst · Formateur IT',
+        role: 'Développeur Logiciel · .NET / C# & Full-Stack',
         description:
-            'Développeur junior et formateur IT basé à Bruxelles, je conçois des applications web et logicielles fiables (.NET/C#, TypeScript, React, SQL). Je recherche un poste de développeur ou de Business Analyst, avec un fort intérêt pour le secteur public.',
+            'Je conçois des applications web et logicielles fiables (.NET/C#, TypeScript, React, Angular, SQL). À la recherche de mon prochain poste de développeur logiciel.',
         viewProjects: 'Voir les projets',
         cta: 'Me contacter',
-        downloadCV: 'Télécharger le CV',
+        downloadCV: 'CV (PDF · EN)',
         location: 'Bruxelles, Belgique',
-        avatarAlt: "Portrait d'Ait Oujkal Farouk, développeur logiciel et formateur IT",
+        avatarAlt: "Portrait d'Ait Oujkal Farouk, développeur logiciel",
     },
     about: {
         title: 'À propos',
         subtitle:
-            'Allier rigueur technique, analyse des besoins et clarté pédagogique au service de projets utiles.',
+            'Allier rigueur technique, architecture logicielle et clarté pédagogique au service de projets utiles.',
         description:
-            "Diplômé en développement d'applications et actuellement formateur IT à Bruxelles, j'interviens autant sur la conception technique (.NET/C#, TypeScript, SQL) que sur la compréhension des besoins métier. Je souhaite mettre ces compétences au service d'une équipe en tant que développeur ou Business Analyst, notamment dans le secteur public.",
+            "Diplômé d'un bachelier en développement d'applications (HELB Ilya Prigogine) et actuellement formateur IT à Bruxelles, j'aime bâtir des architectures claires et expliquer les sujets techniques simplement. Ouvert aux équipes structurées, avec un fort intérêt pour le secteur public.",
+        languagesLabel: 'Langues :',
+        languages: [
+            { name: 'Français', level: 'C2' },
+            { name: 'Anglais', level: 'B2' },
+            { name: 'Néerlandais', level: 'A1' },
+        ],
         stats: [
             { value: '.NET / C#', label: 'Backend & Architecture POO' },
-            { value: 'Full-Stack', label: 'React, Angular & Node.js' },
-            { value: 'Business Analysis', label: 'Specs, SQL & Agile' },
+            { value: 'Full-Stack', label: 'React, Angular, Next.js & Node.js' },
+            { value: 'Temps réel', label: 'WebSockets, SignalR & SQL' },
             { value: 'Bruxelles', label: 'Formateur IT · Sur site / Hybride' },
         ],
         highlights: [
             {
                 title: 'Vision End-to-End',
-                desc: "De l'analyse des besoins et la modélisation relationnelle jusqu'aux APIs sécurisées et interfaces accessibles.",
+                desc: "De la modélisation relationnelle jusqu'aux APIs sécurisées, services temps réel et interfaces accessibles.",
             },
             {
                 title: 'Architecture & Rigueur',
                 desc: 'Attachement aux principes MVC, au typage strict en C# et TypeScript, ainsi qu’à la maintenabilité du code.',
             },
             {
-                title: 'Pédagogie & Esprit d’Analyse',
-                desc: 'Mon rôle de formateur IT renforce ma capacité à vulgariser, documenter et collaborer efficacement avec les métiers.',
+                title: 'Pédagogie & Collaboration',
+                desc: 'Mon rôle de formateur IT renforce ma capacité à vulgariser, documenter et collaborer efficacement en équipe technique.',
             },
         ],
-        quote: 'Transformer des besoins métier complexes en solutions numériques claires, fiables et durables.',
+        quote: 'Concevoir des solutions logicielles claires, fiables et durables.',
     },
     skills: {
         title: 'Compétences Techniques',
         subtitle:
-            'Un socle complet couvrant le backend, le frontend, les bases de données et l’analyse fonctionnelle.',
+            'Un socle complet couvrant le backend, le frontend, les bases de données et les outils de développement.',
         categories: {
             all: 'Toutes',
             frontend: 'Frontend',
             backend: 'Backend & APIs',
-            database: 'Bases de données & Temps Réel',
-            tools: 'Analyse & Outils',
+            database: 'Bases de données & Temps réel',
+            tools: 'Outils & Agile',
         },
     },
     projects: {
@@ -103,6 +109,7 @@ export const fr = {
         filterRealtime: 'Temps Réel / Web',
         filterDesktop: 'Logiciel Desktop',
         viewCode: 'Code GitHub',
+        privateRepo: 'Code source privé',
         viewDetails: 'Détails techniques',
         liveDemo: 'Démo en ligne',
         modalHighlightsTitle: 'Points clés techniques',
@@ -119,11 +126,10 @@ export const fr = {
     },
     contact: {
         title: 'Me Contacter',
-        subtitle:
-            'Une opportunité de Développeur ou de Business Analyst à me proposer ? Échangeons ensemble.',
+        subtitle: 'Une opportunité de Développeur logiciel à me proposer ? Échangeons ensemble.',
         message: 'Prêt à contribuer à vos projets logiciels et numériques.',
         infoDescription:
-            "À l'écoute d'opportunités en tant que Développeur junior (.NET/C#, Full-Stack) ou Business Analyst à Bruxelles (sur site ou hybride), avec un attrait particulier pour le secteur public. Contactez-moi via ce formulaire, par email ou par téléphone.",
+            'Disponible pour échanger sur un poste en sur site ou hybride à Bruxelles. Écrivez-moi via le formulaire, par email ou par téléphone.',
         locationLabel: 'Localisation',
         locationValue: 'Bruxelles, Belgique',
         phoneLabel: 'Téléphone',
@@ -150,15 +156,15 @@ export const fr = {
                 messageTooShort: 'Le message doit contenir au moins 10 caractères.',
             },
             placeholders: {
-                name: 'Jean Dupont',
-                email: 'jean.dupont@exemple.com',
-                subject: 'Opportunité Développeur / Business Analyst',
+                name: 'Alex Martin',
+                email: 'alex.martin@example.com',
+                subject: 'Opportunité Développeur logiciel',
                 message: 'Bonjour Farouk...',
             },
         },
     },
     footer: {
-        copyright: 'Ait Oujkal Farouk — Développeur Logiciel & Formateur IT',
+        copyright: 'Ait Oujkal Farouk — Développeur Logiciel',
         tagline: 'Conception de solutions logicielles claires, fiables et accessibles.',
         rights: 'Tous droits réservés.',
         legal: 'Mentions légales',
@@ -190,7 +196,7 @@ export const fr = {
             {
                 title: '1. Traitement des données',
                 content:
-                    "Les données transmises via le formulaire de contact (nom, adresse email, sujet, message) sont uniquement utilisées pour répondre à votre sollicitation et ne font l'objet d'aucune cession à des tiers.",
+                    "Les données transmises via le formulaire de contact (nom, adresse email, sujet, message) sont traitées par le service tiers EmailJS afin de m'être acheminées par email. Elles sont uniquement utilisées pour répondre à votre sollicitation et ne font l'objet d'aucune vente ni cession commerciale à des tiers.",
             },
             {
                 title: '2. Cookies & Traceurs',

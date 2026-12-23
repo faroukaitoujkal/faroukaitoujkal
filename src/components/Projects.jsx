@@ -11,6 +11,7 @@ import {
     Monitor,
     ZoomIn,
     Info,
+    Lock,
     X,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -295,7 +296,9 @@ const Projects = () => {
                                     </div>
                                 </div>
 
-                                {(selectedProject.demo || selectedProject.github) && (
+                                {(selectedProject.demo ||
+                                    selectedProject.github ||
+                                    selectedProject.privateRepo) && (
                                     <div className="project-modal-footer">
                                         {selectedProject.demo && (
                                             <a
@@ -318,6 +321,12 @@ const Projects = () => {
                                                 <Github size={16} aria-hidden="true" />
                                                 <span>{t.projects.viewCode}</span>
                                             </a>
+                                        )}
+                                        {!selectedProject.github && selectedProject.privateRepo && (
+                                            <span className="project-private-note">
+                                                <Lock size={14} aria-hidden="true" />
+                                                <span>{t.projects.privateRepo}</span>
+                                            </span>
                                         )}
                                     </div>
                                 )}

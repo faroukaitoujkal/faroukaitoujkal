@@ -8,6 +8,17 @@ import './Hero.css';
 const Hero = () => {
     const { t } = useLanguage();
 
+    const scrollToSection = (e, id) => {
+        e.preventDefault();
+        const element = document.getElementById(id);
+        if (element) {
+            window.scrollTo({
+                top: element.offsetTop - 72,
+                behavior: 'smooth',
+            });
+        }
+    };
+
     return (
         <section id="home" className="section hero-section">
             <div className="container hero-container">
@@ -29,12 +40,20 @@ const Hero = () => {
                     </div>
 
                     <div className="cta-group">
-                        <a href="#projects" className="btn btn-primary hero-btn">
+                        <a
+                            href="#projects"
+                            className="btn btn-primary hero-btn"
+                            onClick={(e) => scrollToSection(e, 'projects')}
+                        >
                             <FolderKanban size={18} aria-hidden="true" />
                             <span>{t.hero.viewProjects}</span>
                         </a>
 
-                        <a href="#contact" className="btn btn-outline hero-btn">
+                        <a
+                            href="#contact"
+                            className="btn btn-outline hero-btn"
+                            onClick={(e) => scrollToSection(e, 'contact')}
+                        >
                             <span>{t.hero.cta}</span>
                             <ArrowRight size={18} aria-hidden="true" />
                         </a>
@@ -67,7 +86,7 @@ const Hero = () => {
                                 width="320"
                                 height="320"
                                 loading="eager"
-                                fetchPriority="high"
+                                fetchpriority="high"
                                 decoding="async"
                             />
                         </div>

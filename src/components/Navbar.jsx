@@ -84,9 +84,15 @@ const Navbar = ({ sections = ['home', ...profile.navSections] }) => {
         (id) => {
             setIsMobileMenuOpen(false);
 
+            const targetUrl = id === 'home' ? '/' : `/#${id}`;
+
             if (location.pathname !== '/') {
-                navigate(`/#${id}`);
+                navigate(targetUrl);
                 return;
+            }
+
+            if (`${window.location.pathname}${window.location.hash}` !== targetUrl) {
+                window.history.replaceState(null, '', targetUrl);
             }
 
             if (id === 'home') {
